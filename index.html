@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://musabosman.info/" />
+  <meta name="description" content="Musab Osman Karakoç - Teknoloji, elektronik ve yazılım geliştirme alanında bir şeyler yapmaya çalışıyor. TEKNOFEST finalist, Arduino ve Python uzmanı." />
+  <meta name="keywords" content="Musab Osman Karakoç, teknoloji, elektronik, yazılım, Arduino, Python, TEKNOFEST, deprem tespit sistemi" />
+  <meta name="google-site-verification" content="eZOyul9CJKg5zgff3XM72QVFiOzX3mPXKClG_cahWPU" />
+  <title>Musab Osman Karakoç | Geleceği Kodlayan</title>
+  <meta property="og:title" content="Musab Osman Karakoç | Geleceği Kodlayan" />
+  <meta property="og:description" content="Teknoloji, elektronik ve yazılım geliştirmeye hevesli." />
+  <meta property="og:url" content="https://musabosman.info/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://musabosman.info/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Musab Osman Karakoç | Geleceği Kodlayan" />
+  <meta name="twitter:description" content="Ben." />
+  <meta name="twitter:image" content="https://musabosman.info/og-image.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cyan: #00ffc8;
+      --blue: #00bfff;
+      --bg: #020409;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(0,255,200,0.15);
+      --text: #e8f4ff;
+      --muted: rgba(232,244,255,0.55);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Cursor */
+    #cur-dot {
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      top: -20px; left: -20px;
+    }
+    #cur-ring {
+      width: 30px; height: 30px;
+      border: 1.5px solid rgba(0,255,200,0.55);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      top: -30px; left: -30px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    #cur-ring.big { transform: scale(1.9); border-color: var(--cyan); }
+
+    /* Stars */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Nav */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(2,4,9,0.55);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s, background 0.3s;
+    }
+    #navbar.scrolled {
+      padding: 13px 60px;
+      background: rgba(2,4,9,0.93);
+    }
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+    .nav-menu a {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--cyan);
+      transition: width 0.25s;
+    }
+    .nav-menu a:hover { color: var(--cyan); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    #hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: none;
+    }
+    #hbg span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--cyan);
+      transition: all 0.3s;
+    }
+
+    /* Page wrapper */
+    #page { position: relative; z-index: 2; }
+
+    /* Hero */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 160px 60px 80px;
+      position: relative;
+    }
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s 0.2s both;
+    }
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.6rem, 7vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+      animation: fadeUp 0.7s 0.4s both;
+    }
+    h1 .accent { color: var(--cyan); }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      min-height: 1.8em;
+      animation: fadeUp 0.7s 0.6s both;
+    }
+    #tw { color: var(--blue); font-weight: 600; }
+    .blink {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: var(--cyan);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.75s step-end infinite;
+    }
+    .hero-btns {
+      margin-top: 48px;
+      display: flex;
+      gap: 18px;
+      animation: fadeUp 0.7s 0.8s both;
+    }
+    .btn {
+      padding: 13px 30px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      display: inline-block;
+      cursor: none;
+    }
+    .btn-p { background: var(--cyan); color: #000; border: 2px solid var(--cyan); }
+    .btn-p:hover { background: transparent; color: var(--cyan); box-shadow: 0 0 28px rgba(0,255,200,0.4); }
+    .btn-g { background: transparent; color: var(--text); border: 2px solid rgba(255,255,255,0.2); }
+    .btn-g:hover { border-color: var(--blue); color: var(--blue); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 0.7s 1.2s both;
+    }
+    .sh-line {
+      width: 38px; height: 1px;
+      background: var(--muted);
+      overflow: hidden;
+      position: relative;
+    }
+    .sh-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--cyan);
+      animation: shline 2s 1.5s infinite;
+    }
+
+    /* Sections */
+    section {
+      padding: 110px 60px;
+      border-top: 1px solid var(--border);
+    }
+    .sec-label {
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 56px;
+      display: inline-block;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; left: 0;
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+    .about-text p:first-child { font-size: 1.15rem; color: var(--text); }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 30px 26px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .stat:hover { background: rgba(0,255,200,0.06); border-color: var(--cyan); }
+    .stat-n {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    .stat-l { font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+
+    /* Achievements */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2px;
+    }
+    .ach-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 34px 30px;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .ach-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s;
+    }
+    .ach-card:hover::before { transform: scaleX(1); }
+    .ach-card:hover { background: rgba(0,255,200,0.05); border-color: rgba(0,255,200,0.3); transform: translateY(-4px); }
+    .ach-icon { font-size: 1.9rem; margin-bottom: 18px; }
+    .ach-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.88rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .ach-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* Projects */
+    .project {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 46px;
+      margin-bottom: 2px;
+      transition: background 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project::after {
+      content: '';
+      position: absolute;
+      right: -100px; top: -100px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,200,0.07), transparent 70%);
+      transition: all 0.5s;
+      pointer-events: none;
+    }
+    .project:hover::after { right: -40px; top: -40px; }
+    .project:hover { background: rgba(0,255,200,0.03); border-color: rgba(0,255,200,0.28); }
+    .proj-num { font-family: 'Orbitron', monospace; font-size: 0.66rem; color: var(--muted); letter-spacing: 3px; margin-bottom: 18px; }
+    .project h3 { font-family: 'Orbitron', monospace; font-size: 1.3rem; color: #fff; margin-bottom: 14px; }
+    .project > p { font-size: 0.98rem; color: var(--muted); max-width: 680px; line-height: 1.85; margin-bottom: 24px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tag {
+      font-size: 0.67rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+    .proj-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .proj-btn {
+      background: transparent;
+      border: 1px solid rgba(0,191,255,0.4);
+      color: var(--blue);
+      padding: 9px 20px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.76rem;
+      cursor: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .proj-btn:hover { background: rgba(0,191,255,0.1); border-color: var(--blue); transform: translateY(-2px); }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .gal-item {
+      position: relative;
+      overflow: hidden;
+      height: 270px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gal-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(35%);
+      transition: transform 0.55s, filter 0.55s;
+    }
+    .gal-item:hover img { transform: scale(1.08); filter: grayscale(0%); }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      opacity: 0;
+      transition: opacity 0.35s;
+      z-index: 2;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay h4 { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--cyan); margin-bottom: 4px; }
+    .gal-overlay p { font-size: 0.78rem; color: var(--muted); }
+    .gal-ph { font-size: 2.8rem; opacity: 0.12; z-index: 1; }
+
+    /* Fun Facts */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2px;
+    }
+    .fact {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .fact:hover { background: rgba(0,255,200,0.05); border-color: rgba(0,255,200,0.25); }
+    .fact-n { font-family: 'Orbitron', monospace; font-size: 0.62rem; color: var(--cyan); opacity: 0.5; white-space: nowrap; margin-top: 3px; }
+    .fact-t { font-size: 0.93rem; color: var(--muted); line-height: 1.6; }
+
+    /* Easter Egg */
+    .egg { padding: 72px 60px; text-align: center; border-top: 1px solid var(--border); }
+    #secret-btn {
+      background: transparent;
+      border: 1px solid rgba(0,255,200,0.35);
+      color: var(--cyan);
+      padding: 16px 44px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.88rem;
+      letter-spacing: 4px;
+      cursor: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    #secret-btn:hover { border-color: var(--cyan); box-shadow: 0 0 36px rgba(0,255,200,0.2); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.84rem; color: var(--muted); line-height: 1.9; }
+    footer a { color: var(--blue); text-decoration: none; transition: color 0.25s; }
+    footer a:hover { color: var(--cyan); }
+    .socials { display: flex; gap: 18px; margin-top: 14px; }
+    .socials a { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.25s; }
+    .socials a:hover { color: var(--cyan); }
+    .footer-r { text-align: right; }
+    .copy { font-size: 0.62rem; opacity: 0.35; margin-top: 6px; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes shline {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* Mobile */
+    @media (max-width: 860px) {
+      #navbar { padding: 16px 24px; }
+      #navbar.scrolled { padding: 12px 24px; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        background: rgba(2,4,9,0.97);
+        padding: 20px 24px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+        z-index: 499;
+      }
+      .nav-menu.open { display: flex; }
+      #hbg { display: flex; }
+      header { padding: 120px 24px 80px; }
+      section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 28px; padding: 44px 24px; }
+      .footer-r { text-align: center; }
+      .socials { justify-content: center; }
+      .egg { padding: 56px 24px; }
+      .scroll-hint { left: 24px; }
+      .project { padding: 30px 22px; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+  <canvas id="starfield"></canvas>
+
+  <nav id="navbar">
+    <a class="nav-logo" href="#">M.O.K</a>
+    <button id="hbg" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#about">Hakkımda</a></li>
+      <li><a href="#achievements">Başarılar</a></li>
+      <li><a href="#projects">Projeler</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <li><a href="#fun-facts">Gerçekler</a></li>
+    </ul>
+  </nav>
+
+  <div id="page">
+
+    <header>
+      <div class="hero-tag">Diyarbakır, TR</div>
+      <h1>Musab Osman<br><span class="accent">Karakoç</span></h1>
+      <div class="hero-sub">
+        <span id="tw"></span><span class="blink"></span>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-p">Projeleri Gör</a>
+        <a href="mailto:osman.karakoc2134@gmail.com" class="btn btn-g">İletişim</a>
+      </div>
+      <div class="scroll-hint">
+        <div class="sh-line"></div>
+        <span>Aşağı kaydır</span>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="sec-label">01 — Hakkımda</div>
+      <h2>Ben Kimim?</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Teknolojiye, bilime ve insan zihnine derin bir merakla bağlı biriyim. Elektronik sistemler, yazılım geliştirme ve siber güvenlik gibi alanlara özel bir ilgim var.</p>
+          <p>Üretmeyi, çözüm bulmayı ve öğrenmeyi seviyorum. Gelecekte insanlığa fayda sağlayacak teknolojiler üretmek ve bu teknolojileri erişilebilir kılmak istiyorum.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Tamamlanan Proje</div></div>
+          <div class="stat"><div class="stat-n">4</div><div class="stat-l">Ödül & Başarı</div></div>
+          <div class="stat"><div class="stat-n">x2</div><div class="stat-l">TEKNOFEST Finalist</div></div>
+          <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Merak & İstek</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="sec-label">02 — Başarılar</div>
+      <h2>Ödüller & Başarılar</h2>
+      <div class="ach-grid">
+        <div class="ach-card">
+          <div class="ach-icon">🏆</div>
+          <h3>TEKNOFEST Finalist x2</h3>
+          <p>Robolig x2(2023-2025)</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🎓</div>
+          <h3>Deneyap Mezunu</h3>
+          <p>Çok özel bir şey yok</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🎤</div>
+          <h3>En İyi Sunum Ödülü</h3>
+          <p>Tarımsal Drone projesiyle jüri özel ödülü.</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🔧</div>
+          <h3>Şimdilik Başka Bir Şey Yok</h3>
+          <p>Ama bitmedi...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-label">03 — Projeler</div>
+      <h2>Projeler</h2>
+
+      <div class="project">
+        <div class="proj-num">Proje 001</div>
+        <h3>Hassas Deprem Tespit Sistemi</h3>
+        <p>LSTM tabanlı değişken ve API entegrasyonu ile çalışan, yenilenebilir enerjiyle beslenen düşük maliyetli bir erken uyarı sistemi. TEKNOFEST'te yarı finale kaldı.</p>
+        <div class="tags">
+          <span class="tag">LSTM</span><span class="tag">Arduino</span><span class="tag">Python</span><span class="tag">Sinyal İşleme</span><span class="tag">IoT</span>
+        </div>
+        <div class="proj-btns">
+          <button class="proj-btn">Devre Şemaları</button>
+          <button class="proj-btn">Kodlar</button>
+          <button class="proj-btn">Videolar</button>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="proj-num">Proje 002</div>
+        <h3>Tarımsal Drone Destek Sistemi</h3>
+        <p>Arduino tabanlı kontrol sistemi ve LSTM ile hava ve toprak analizi yapabilen, çiftçilere anlık uyarılar gönderen drone sistemi. "En İyi Sunum" ödülü aldı.</p>
+        <div class="tags">
+          <span class="tag">Drone</span><span class="tag">Arduino</span><span class="tag">LSTM</span><span class="tag">Tarım</span>
+        </div>
+        <div class="proj-btns">
+          <button class="proj-btn">Devre Şemaları</button>
+          <button class="proj-btn">Kodlar</button>
+          <button class="proj-btn">Videolar</button>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="proj-num">Proje 003</div>
+        <h3>4 Serbestlik Dereceli Robot Kol</h3>
+        <p>4 hareket eksenli Arduino tabanlı robot kol. Hassas servo kontrolü ve gerçek zamanlı hareket planlama algoritmaları içeriyor.</p>
+        <div class="tags">
+          <span class="tag">Robotik</span><span class="tag">Arduino</span><span class="tag">Servo</span><span class="tag">Kinematik</span>
+        </div>
+        <div class="proj-btns">
+          <button class="proj-btn">Devre Şemaları</button>
+          <button class="proj-btn">Kodlar</button>
+          <button class="proj-btn">Videolar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-label">04 — Galeri</div>
+      <h2>Galeri</h2>
+      <div class="gallery">
+        <div class="gal-item">
+          <img src="photo1.jpg" alt="TEKNOFEST" onerror="this.remove()">
+          <div class="gal-overlay"><h4>TEKNOFEST</h4><p>🧏‍♂️</p></div>
+          <div class="gal-ph">📡</div>
+        </div>
+        <div class="gal-item">
+          <img src="photo2.jpg" alt="Laboratuvar" onerror="this.remove()">
+          <div class="gal-overlay"><h4>Laboratuvar</h4><p>Devre testleri sırasında</p></div>
+          <div class="gal-ph">⚡</div>
+        </div>
+        <div class="gal-item">
+          <img src="photo3.jpg" alt="Saha Testleri" onerror="this.remove()">
+          <div class="gal-overlay"><h4>Saha Testleri</h4><p>Drone test uçuşu</p></div>
+          <div class="gal-ph">🚁</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fun-facts">
+      <div class="sec-label">05 — Enteresan</div>
+      <h2>Enteresan Gerçekler</h2>
+      <div class="facts-grid">
+        <div class="fact">
+          <span class="fact-n">F.01</span>
+          <span class="fact-t">Alttaki butona basma!</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="egg">
+      <button id="secret-btn">BASMA</button>
+    </div>
+
+    <footer>
+      <div class="footer-l">
+        <p>İletişim: <a href="mailto:osman.karakoc2134@gmail.com">osman.karakoc2134@gmail.com</a></p>
+        <div class="socials">
+          <a href="#">GitHub</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-r">
+        <p>Tüm hakları sha256 ile şifrelenmemiştir 🔓</p>
+        <p class="copy">© 2026 Musab Osman Karakoç</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+  // ── Cursor ─────────────────────────────────────────────────────
+  const dot  = document.getElementById('cur-dot');
+  const ring = document.getElementById('cur-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = (mx - 4) + 'px';
+    dot.style.top  = (my - 4) + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) * 0.13;
+    ring.style.left = (rx - 15) + 'px';
+    ring.style.top  = (ry - 15) + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button, .ach-card, .stat, .gal-item, .fact, .project').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { ring.classList.add('big'); });
+    el.addEventListener('mouseleave', function() { ring.classList.remove('big'); });
+  });
+
+  // ── Starfield ──────────────────────────────────────────────────
+  var canvas = document.getElementById('starfield');
+  var ctx    = canvas.getContext('2d');
+  var stars  = [];
+
+  function resizeCanvas() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  for (var i = 0; i < 200; i++) {
+    stars.push({
+      x:   Math.random(),
+      y:   Math.random(),
+      r:   Math.random() * 1.3 + 0.15,
+      a:   Math.random(),
+      spd: Math.random() * 0.0025 + 0.0008,
+      ph:  Math.random() * Math.PI * 2
+    });
+  }
+
+  function drawStars(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var alpha = ((Math.sin(t * s.spd + s.ph) + 1) / 2) * 0.65 * s.a + 0.08;
+      ctx.beginPath();
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(210,235,255,' + alpha + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(drawStars);
+  }
+  requestAnimationFrame(drawStars);
+
+  // ── Navbar ─────────────────────────────────────────────────────
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ── Hamburger ──────────────────────────────────────────────────
+  var hbg     = document.getElementById('hbg');
+  var navMenu = document.getElementById('nav-menu');
+  hbg.addEventListener('click', function() {
+    navMenu.classList.toggle('open');
+  });
+  navMenu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { navMenu.classList.remove('open'); });
+  });
+
+  // ── Typing ─────────────────────────────────────────────────────
+  var words = ['Sa', 'Arduino', 'Python', 'LSTM', 'Kaleciyi de oynatma be', 'Adam Taksici Zaten'];
+  var wi = 0, ci = 0, del = false;
+  var tw = document.getElementById('tw');
+
+  function tick() {
+    var w = words[wi];
+    if (!del) {
+      ci++;
+      tw.textContent = w.slice(0, ci);
+      if (ci === w.length) { del = true; setTimeout(tick, 1700); return; }
+      setTimeout(tick, 88);
+    } else {
+      ci--;
+      tw.textContent = w.slice(0, ci);
+      if (ci === 0) { del = false; wi = (wi + 1) % words.length; setTimeout(tick, 380); return; }
+      setTimeout(tick, 42);
+    }
+  }
+  setTimeout(tick, 900);
+
+  // ── Scroll Reveal ──────────────────────────────────────────────
+  var revealEls = document.querySelectorAll('.ach-card, .project, .stat, .gal-item, .fact, .about-text p, .about-grid');
+
+  if ('IntersectionObserver' in window) {
+    revealEls.forEach(function(el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    });
+
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'none';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+
+    revealEls.forEach(function(el) { io.observe(el); });
+  }
+
+  // ── Easter Egg ─────────────────────────────────────────────────
+  var cc = 0;
+  var sb = document.getElementById('secret-btn');
+  sb.addEventListener('click', function() {
+    cc++;
+    if (cc === 5) {
+      window.open('https://www.youtube.com/watch?v=xvFZjo5PgG0', '_blank');
+      sb.textContent = 'TEBRİKLER! 🎉';
+      setTimeout(function() { sb.textContent = 'BASMA'; cc = 0; }, 2200);
+    } else {
+      sb.textContent = 'BASMA (' + cc + '/5)';
+    }
+  });
+  </script>
+</body>
+</html>
